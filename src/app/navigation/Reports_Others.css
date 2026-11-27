@@ -1,0 +1,72 @@
+.reports-others-container {
+  padding: 1rem;
+  background: #f3f5f4;
+}
+
+.reports-others-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 3 columns for a balanced look */
+  gap: 1.25rem;
+}
+
+.reports-others-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 0.75rem;
+  background: var(--crm-background);
+  border: 1px solid var(--crm-border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+}
+
+.reports-others-card:hover {
+  background: #f3f5f4;
+  transform: translateY(-5px);
+  border-color: var(--crm-accent);
+  box-shadow: 0 10px 20px rgba(40, 103, 95, 0.1);
+}
+
+.reports-others-icon {
+  margin-bottom: 0.75rem;
+  color: var(--crm-accent); /* Matches your indigo theme */
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(40, 103, 95, 0.08); /* Soft glow background */
+  border-radius: 50%;
+}
+
+.reports-others-card:hover .reports-others-icon {
+  color: var(--crm-accent-deep); /* Switches to purple on hover */
+  background: rgba(118, 75, 162, 0.12);
+}
+
+.reports-others-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4a5568;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.reports-others-card:hover .reports-others-label {
+  color: #2d3748;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .reports-others-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  
+  .reports-others-card {
+    padding: 1rem 0.5rem;
+  }
+}

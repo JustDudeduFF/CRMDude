@@ -1,0 +1,50 @@
+
+        .communication-page .variable-pill {
+          background: #f3f5f4;
+          border: 1px solid #dee2e6;
+          padding: 6px 12px;
+          border-radius: 8px;
+          font-size: 0.75rem;
+          font-weight: 600;
+          color: #495057;
+          cursor: grab;
+          display: flex;
+          align-items: center;
+          transition: all 0.2s;
+          user-select: none;
+        }
+        .communication-page .variable-pill:hover {
+          border-color: var(--crm-primary);
+          color: var(--crm-primary);
+          transform: translateY(-2px);
+          box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .communication-page .variable-pill:active { cursor: grabbing; }
+        .communication-page .bg-primary-subtle { background-color: #e7f0ff !important; }
+        .communication-page .bg-success-subtle { background-color: #e6fcf5 !important; }
+        .communication-page .bg-info-subtle { background-color: #e7f5ff !important; }
+        .communication-page .transition-all { transition: all 0.3s ease; }
+        .communication-page .form-switch .form-check-input { width: 3em; cursor: pointer; }
+        .communication-page .table > :not(caption) > * > * { border-bottom-width: 1px; border-color: #f1f1f1; }
+        @media (max-width: 768px) {
+          .communication-page .display-5 { font-size: 1.8rem; }
+          .communication-page { padding: 10px !important; }
+        }
+      
+
+.communication-page { background:var(--crm-background);min-height:calc(100dvh - 72px);padding:28px;font-family:Inter,system-ui,sans-serif; }
+.communication-page > .container { max-width:1440px;padding:0; }
+.communication-page .template-count { background:#e2ece8;border-radius:8px;padding:9px 13px;color:var(--crm-primary);font-size:12px;font-weight:600; }
+.communication-page .card { border:1px solid var(--crm-border) !important;border-radius:15px !important;box-shadow:0 2px 8px #1e293b04 !important; }
+.communication-page .communication-editor-header { background:var(--crm-action-bg);padding:22px 24px !important; }
+.communication-page .card-header h5 { font-size:15px; }
+.communication-page .card-header h5 svg { color:inherit !important; }
+.communication-page .form-label { text-transform:none !important;letter-spacing:0;font-size:12px; }
+.communication-page :is(.form-control,.form-select) { border:1px solid var(--crm-border) !important;background:#f3f5f4 !important;font-size:13px; }
+.communication-page :is(.form-control,.form-select):focus { border-color:var(--crm-accent) !important;box-shadow:0 0 0 3px #28675f20 !important; }
+.communication-page .variable-pill { background:#e9efeb;border:1px solid #d0dfd7;color:var(--crm-primary); }
+.communication-page .btn-primary { background:var(--crm-action-bg); }
+.communication-page .btn-lg { font-size:14px;border-radius:9px;padding:12px; }
+.communication-page table th { font-size:10px;letter-spacing:.5px;background:#e9eeeb;color:var(--crm-muted); }
+.communication-page table td { font-size:12px; }
+@media(max-width:768px) { .communication-page { padding:18px; } }

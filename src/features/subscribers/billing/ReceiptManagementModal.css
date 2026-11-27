@@ -1,0 +1,53 @@
+body .receipt-management-modal .modal-dialog { max-width:520px; }
+body .receipt-management-modal .modal-content {
+  background:var(--crm-surface);border:1px solid var(--crm-border);border-radius:18px !important;
+  color:var(--crm-ink);font-family:Inter,system-ui,sans-serif;
+}
+body .receipt-management-modal .modal-header {
+  background:var(--crm-surface-muted) !important;border-bottom:1px solid var(--crm-border) !important;
+  padding:22px 24px !important;
+}
+body .receipt-management-modal .receipt-dialog-heading { display:flex;align-items:center;gap:13px;min-width:0; }
+body .receipt-management-modal .receipt-dialog-icon {
+  display:grid;place-items:center;flex-shrink:0;width:43px;height:43px;
+  background:#dce8e1;color:var(--crm-primary);border-radius:12px;
+}
+body .receipt-management-modal .modal-title { font-size:17px !important;font-weight:700;letter-spacing:-.3px; }
+body .receipt-management-modal .modal-body { padding:24px; }
+body .receipt-management-modal .receipt-summary {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:18px 20px;
+  margin:0 0 22px;background:#e8eeea;border:1px solid var(--crm-border);border-radius:12px;
+}
+body .receipt-management-modal .receipt-summary dt { font-size:11px;font-weight:500;color:var(--crm-muted);margin-bottom:7px; }
+body .receipt-management-modal .receipt-summary dd { margin:0;font-size:16px;font-weight:700;overflow-wrap:anywhere; }
+body .receipt-management-modal .receipt-summary-amount { text-align:right; }
+body .receipt-management-modal .receipt-summary-amount dd { color:var(--crm-primary);font-variant-numeric:tabular-nums; }
+body .receipt-management-modal .receipt-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+body .receipt-management-modal .receipt-action {
+  display:flex;align-items:center;gap:11px;min-height:90px;padding:16px 12px;
+  border:1px solid var(--crm-border);border-radius:12px;background:var(--crm-surface);
+  color:var(--crm-ink);text-align:left;transition:background .15s,border-color .15s;
+}
+body .receipt-management-modal .receipt-action:hover { background:#e5ede7;border-color:#8fae9c; }
+body .receipt-management-modal .receipt-action:focus-visible { outline:2px solid var(--crm-accent);outline-offset:3px; }
+body .receipt-management-modal .receipt-action-icon {
+  display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;
+  border-radius:9px;background:#e1ebe4;color:var(--crm-primary);
+}
+body .receipt-management-modal .receipt-action-copy { display:flex;flex-direction:column;gap:5px;min-width:0; }
+body .receipt-management-modal .receipt-action-copy strong { font-size:12px;line-height:1.4;font-weight:650; }
+body .receipt-management-modal .receipt-action-copy small { font-size:10px;line-height:1.5;color:var(--crm-muted); }
+body .receipt-management-modal .receipt-action-arrow { flex-shrink:0;margin-left:auto;color:#7a8a80; }
+body .receipt-management-modal .receipt-action-danger .receipt-action-icon { background:#f0e4de;color:#a04735; }
+body .receipt-management-modal .receipt-action-danger strong { color:#923e2e; }
+body .receipt-management-modal .receipt-action-danger:hover { background:#efe5df;border-color:#ccac9f; }
+@media(max-width:480px) {
+  body .receipt-management-modal .modal-header { padding:18px !important; }
+  body .receipt-management-modal .modal-body { padding:18px; }
+  body .receipt-management-modal .receipt-actions { grid-template-columns:minmax(0,1fr);gap:10px; }
+  body .receipt-management-modal .receipt-action { min-height:72px;padding:13px; }
+  body .receipt-management-modal .receipt-summary { padding:16px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  body .receipt-management-modal .receipt-action { transition:none; }
+}

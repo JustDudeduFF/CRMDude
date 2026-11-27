@@ -1,15 +1,19 @@
+import AppToasts from './shared/components/AppToasts';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import './styles/index.css';
+import App from './app/App';
+import reportWebVitals from './app/reportWebVitals';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import './styles/Modals.css';
+import './styles/theme.css';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <App />
+    <AppToasts />
   </React.StrictMode>
 );
 

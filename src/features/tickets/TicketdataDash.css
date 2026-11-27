@@ -1,0 +1,123 @@
+
+        .report-tickets-page {
+          padding: 15px;
+          background: var(--crm-background);
+          min-height: 100vh;
+          font-family: 'Inter', sans-serif;
+        }
+
+        /* Header Card */
+        .report-tickets-page .ticket-header-card {
+          background: #f3f5f4;
+          padding: 15px 20px;
+          border-radius: 12px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 15px;
+          border: 1px solid #e3e6f0;
+        }
+        .report-tickets-page .header-left { display: flex; align-items: center; gap: 12px; }
+        
+        .report-tickets-page .back-btn-round {
+          width: 35px; height: 35px; border-radius: 50%; border: 1px solid #d1d3e2;
+          background: #f3f5f4; color: #4e73df; display: flex; align-items: center;
+          justify-content: center; cursor: pointer; transition: 0.2s;
+        }
+        .report-tickets-page .back-btn-round:hover { background: #4e73df; color: #f3f5f4; border-color: #4e73df; }
+
+        .report-tickets-page .icon-box { 
+          width: 40px; height: 40px; background: #4e73df; 
+          border-radius: 10px; display: flex; align-items: center; 
+          justify-content: center; color: #f3f5f4; font-size: 18px;
+        }
+        .report-tickets-page .header-left h3 { margin: 0; font-size: 18px; font-weight: 800; color: #2e384d; }
+        .report-tickets-page .header-left p { margin: 0; font-size: 12px; color: #858796; }
+        
+        .report-tickets-page .export-excel-btn {
+          display: flex; align-items: center; gap: 8px;
+          background: #f3f5f4; border: 1px solid #d1d3e2;
+          padding: 8px 12px; border-radius: 8px; font-weight: 700;
+          color: #2e384d; font-size: 13px;
+        }
+        .report-tickets-page .export-excel-btn img { width: 18px; }
+
+        /* Filter Grid */
+        .report-tickets-page .ticket-filter-grid {
+          background: #f3f5f4; padding: 15px; border-radius: 12px;
+          display: grid; grid-template-columns: repeat(3, 1fr);
+          gap: 12px; margin-bottom: 20px; border: 1px solid #e3e6f0;
+        }
+        .report-tickets-page .filter-item { display: flex; flex-direction: column; gap: 5px; }
+        .report-tickets-page .filter-item label { font-size: 11px; font-weight: 700; color: #4e73df; display: flex; align-items: center; gap: 4px; }
+        .report-tickets-page .filter-item input, .report-tickets-page .filter-item select {
+          padding: 8px; border: 1px solid #d1d3e2; border-radius: 6px; font-size: 12px; outline: none; width: 100%;
+        }
+
+        /* Table Styling */
+        .report-tickets-page .ticket-table-wrapper { background: #f3f5f4; border-radius: 12px; overflow: hidden; border: 1px solid #e3e6f0; }
+        .report-tickets-page .ticket-modern-table { width: 100%; border-collapse: collapse; }
+        .report-tickets-page .ticket-modern-table thead th {
+          background: var(--crm-background); padding: 12px 15px; text-align: left;
+          font-size: 11px; font-weight: 700; color: #4e73df; text-transform: uppercase;
+        }
+        .report-tickets-page .ticket-modern-table tbody td { padding: 12px 15px; border-bottom: 1px solid #f1f1f1; vertical-align: middle; }
+        
+        .report-tickets-page .ticket-id-cell { font-weight: 800; color: #4e73df; font-size: 13px; }
+        .report-tickets-page .u-name { font-weight: 700; color: #2e384d; font-size: 13px; display: block; }
+        .report-tickets-page .u-id { font-size: 10px; color: #858796; display: block; }
+        .report-tickets-page .u-phone { font-size: 11px; color: #4e73df; font-weight: 600; }
+        .report-tickets-page .concern-text { font-size: 12px; color: #2e384d; font-weight: 600; }
+        .report-tickets-page .source-tag { font-size: 9px; background: #eaecf4; padding: 1px 6px; border-radius: 4px; color: #4e73df; font-weight: 800; }
+        .report-tickets-page .addr-text { font-size: 11px; color: #858796; margin: 0; }
+        .report-tickets-page .ticket-badge { padding: 4px 10px; border-radius: 15px; font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
+        .report-tickets-page .b-success { background: #d1e7dd; color: #0f5132; }
+        .report-tickets-page .b-warning { background: #fff3cd; color: #664d03; }
+        .report-tickets-page .b-danger { background: #f8d7da; color: #842029; }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 768px) {
+          .report-tickets-page .d-none-mobile { display: none !important; }
+          .report-tickets-page .ticket-filter-grid { grid-template-columns: repeat(2, 1fr); }
+          
+          /* Force table to not be a table */
+          .report-tickets-page .ticket-modern-table, .report-tickets-page .ticket-modern-table tbody, .report-tickets-page .ticket-modern-table tr, .report-tickets-page .ticket-modern-table td { 
+            display: block; 
+            width: 100%; 
+          }
+          
+          .report-tickets-page .mobile-card-row {
+            border-bottom: 8px solid var(--crm-background);
+            padding: 15px;
+            position: relative;
+          }
+
+          .report-tickets-page .ticket-modern-table td {
+            text-align: right;
+            padding: 8px 0;
+            border: none;
+            position: relative;
+            padding-left: 45%;
+            min-height: 35px;
+          }
+
+          .report-tickets-page .ticket-modern-table td::before {
+            content: attr(data-label);
+            position: absolute;
+            left: 0;
+            width: 40%;
+            text-align: left;
+            font-weight: 700;
+            font-size: 11px;
+            color: #4e73df;
+            text-transform: uppercase;
+          }
+
+          .report-tickets-page .user-info, .report-tickets-page .addr-box, .report-tickets-page .completed-by { align-items: flex-end; text-align: right; }
+          .report-tickets-page .addr-text { white-space: normal; max-width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+          .report-tickets-page .ticket-filter-grid { grid-template-columns: 1fr; }
+        }
+      

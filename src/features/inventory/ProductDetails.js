@@ -1,0 +1,34 @@
+import React, { useEffect, useState } from 'react';
+import { History, Pencil, Plus, Search } from 'lucide-react';
+import { apiError, available, dateText, isCable, isDevice, statuses, validateRows } from './inventoryUtils';
+
+const Status = ({ value }) => <span className={`inv-status inv-status-${String(value).toLowerCase().replace(/ /g, '-')}`}>{value}</span>;
+
+export default function ProductDetails({ product, canEdit, canAdd, busy, onUpdate, onEdit, onRestock }) {
+  const [tab, setTab] = useState('items'), [search, setSearch] = useState(''), [status, setStatus] = useState('all'), [editing, setEditing] = useState(null), [draft, setDraft] = useState({}), [error, setError] = useState(''), [visibleCount, setVisibleCount] = useState(30);
+  const cable = isCable(product.category), device = isDevice(product.category);
+  const items = cable ? product.cables || [] : product.devices || [];
+  const filtered = items.map((item, index) => ({ ...item, originalIndex: index })).filter(item => [item.serialNumber, item.macAddress, item.drumNumber].join(' ').toLowerCase().includes(search.toLowerCase()) && (status === 'all' || item.status === status));
+  const history = [...(product.stockHistory || []), ...(product.devices || []).flatMap(item => (item.history || []).map(entry => ({ ...entry, identifier: item.serialNumber }))), ...(product.cables || []).flatMap(item => (item.cableHistory || []).map(entry => ({ ...entry, identifier: item.drumNumber })))].sort((a, b) => new Date(b.date) - new Date(a.date));
+  useEffect(() => { setVisibleCount(30); }, [search, status]);
+  const saveItem = async event => {
+    event.preventDefault(); setError('');
+    try {
+      if (cable) {
+        if (!draft.drumNumber.trim() || Number(draft.availableLength) < 0 || Number(draft.availableLength) > Number(draft.totalLength)) throw new Error('Available length must be between zero and the total drum length.');
+      } else {
+        validateRows([draft]);
+      }
+      await onUpdate(product, editing, draft, cable); setEditing(null);
+    } catch (e) { setError(e.message || apiError(e)); }
+  };
+  return <>
+    <div className="inv-detail-summary"><span className="inv-category">{product.category}</span><h3>{product.maker} {product.model}</h3><p>{available(product)} {cable ? 'metres available' : 'available'} · {product.source} · {dateText(product.stockEnterDate)}</p><div className="inv-actions">{canAdd && <button className="inv-button inv-button-primary app-modal-primary" disabled={busy} onClick={onRestock}><Plus size={15}/> Add stock</button>}{canEdit && <button className="inv-button" disabled={busy} onClick={onEdit}><Pencil size={15}/> Edit product</button>}</div></div>
+    <div className="inv-tabs">{['items', 'history'].map(key => <button key={key} aria-pressed={tab === key} onClick={() => setTab(key)}>{key === 'items' ? 'Stock details' : 'Activity history'}</button>)}</div>
+    {tab === 'history' ? <div className="inv-history">{history.length ? history.map((entry, index) => <article key={index}><span className="inv-history-icon"><History size={15}/></span><div><strong>{entry.action}{entry.identifier ? ` · ${entry.identifier}` : ''}</strong><p>{entry.remarks || entry.location || entry.toLocation || 'Stock updated'}</p><small>{dateText(entry.date)}{entry.performedBy ? ` · ${entry.performedBy}` : ''}</small></div></article>) : <div className="inv-empty"><History/><h3>No activity yet</h3><p>Stock changes will appear here.</p></div>}</div> : <>
+      {device || cable ? <><div className="inv-detail-filters"><label className="inv-search"><Search size={17}/><input aria-label="Search stock items" placeholder={cable ? 'Search drum number' : 'Search serial or MAC'} value={search} onChange={e => setSearch(e.target.value)}/></label>{device && <select aria-label="Device status" value={status} onChange={e => setStatus(e.target.value)}><option value="all">All statuses</option>{statuses.map(value => <option key={value}>{value}</option>)}</select>}</div>
+      {error && <div role="alert" className="inv-alert inv-alert-error">{error}</div>}
+      <div className="inv-item-list">{filtered.slice(0, visibleCount).map(item => <article className="inv-item" key={item._id || item.originalIndex}>{editing === item.originalIndex ? <form onSubmit={saveItem}><fieldset disabled={busy}><div className="inv-form-grid">{cable ? <><label>Drum number<input required value={draft.drumNumber} onChange={e => setDraft({ ...draft, drumNumber: e.target.value })}/></label><label>Total length (m)<input required type="number" min="0.01" step="any" value={draft.totalLength} onChange={e => setDraft({ ...draft, totalLength: e.target.value })}/></label><label>Available length (m)<input required type="number" min="0" step="any" max={draft.totalLength} value={draft.availableLength} onChange={e => setDraft({ ...draft, availableLength: e.target.value })}/></label></> : <><label>Serial number<input required value={draft.serialNumber} onChange={e => setDraft({ ...draft, serialNumber: e.target.value })}/></label><label>MAC address<input required value={draft.macAddress} onChange={e => setDraft({ ...draft, macAddress: e.target.value })}/></label><label>Status<select value={draft.status} onChange={e => setDraft({ ...draft, status: e.target.value })}>{statuses.filter(value => value !== 'Installed' || draft.status === 'Installed').map(value => <option key={value}>{value}</option>)}</select></label></>}</div><div className="inv-actions"><button type="button" className="inv-button" onClick={() => setEditing(null)}>Cancel</button><button className="inv-button inv-button-primary app-modal-primary">{busy ? 'Saving…' : 'Save item'}</button></div></fieldset></form> : <><div><strong>{item.serialNumber || item.drumNumber}</strong><p>{cable ? `${item.availableLength} m remaining of ${item.totalLength} m` : item.macAddress}</p>{cable && <progress aria-label={`Remaining length ${item.drumNumber}`} max={Number(item.totalLength) || 1} value={Number(item.availableLength) || 0}/>}</div><div className="inv-actions">{device && <Status value={item.status || 'Free'}/>} {canEdit && <button className="inv-icon-button" disabled={busy || item.status === 'Installed'} title={item.status === 'Installed' ? 'Manage installed devices from the subscriber page' : 'Edit stock item'} aria-label={`Edit ${item.serialNumber || item.drumNumber}`} onClick={() => { setEditing(item.originalIndex); setDraft(item); setError(''); }}><Pencil size={16}/></button>}</div></>}</article>)}{filtered.length > visibleCount && <button className="inv-button" onClick={() => setVisibleCount(count => count + 30)}>Show more stock items ({filtered.length - visibleCount} remaining)</button>}{!filtered.length && <div className="inv-empty"><Search/><h3>No matching stock</h3><p>Try another serial number, drum number or status.</p></div>}</div></> : <div className="inv-simple-stock"><strong>{product.quantity || 0}</strong><p>units in stock</p></div>}
+    </>}
+  </>;
+}

@@ -1,0 +1,10 @@
+.report-overview { padding:8px 0; }
+.report-overview h2 { font-size:20px;font-weight:700;color:var(--crm-ink); }
+.report-overview p { color:var(--crm-muted);font-size:13px;line-height:1.65; }
+.report-overview-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px;margin-top:24px; }
+.report-overview-grid a { display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--crm-border);border-radius:15px;background:#f3f5f4;padding:24px;text-decoration:none;color:var(--crm-ink); }
+.report-overview-grid a:hover { border-color:var(--crm-accent);box-shadow:0 8px 24px #28675f12; }
+.report-overview-icon { display:grid;place-items:center;background:#e2ece8;color:var(--crm-primary);border-radius:12px;width:44px;height:44px;margin-bottom:20px;font-size:20px; }
+.report-overview-grid h3 { font-size:15px;font-weight:700; }
+.report-overview-grid p { margin-bottom:20px; }
+.report-open { margin-top:auto;color:var(--crm-primary);font-size:12px;font-weight:600; }

@@ -1,0 +1,102 @@
+:root {
+  --crm-accent: #28675f;
+  --crm-accent-deep: #334e55;
+  --crm-primary: #21584f;
+  --crm-muted: #586a79;
+  --crm-action-bg: var(--crm-accent);
+  --crm-ink: #1e293b;
+  --crm-border: #d2ddd6;
+  --crm-background: #e8eeea;
+  --crm-surface: #f3f5f4;
+  --crm-surface-muted: #edf1ee;
+  --bs-white-rgb: 243, 245, 244;
+  --bs-light-rgb: 237, 241, 238;
+  --bs-primary-rgb: 40, 103, 95;
+  --bs-link-color: #21584f;
+  --bs-link-hover-color: #19483f;
+  --bs-tertiary-bg: #e8eeea;
+  --bs-secondary-bg: #edf1ee;
+  --bs-secondary-color: #586a79;
+  --bs-body-color: var(--crm-ink);
+  --bs-body-bg: var(--crm-background);
+  --bs-body-font-family: Inter, system-ui, sans-serif;
+}
+body, #root { min-height: 100vh; }
+body .btn-primary {
+  --bs-btn-bg: #28675f;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-bg: #21584f;
+  --bs-btn-active-bg: #19483f;
+  background-image: none;
+}
+body .card, body .modal-content {
+  --bs-card-border-color: var(--crm-border);
+  --bs-card-border-radius: 1rem;
+  --bs-modal-border-radius: 1rem;
+}
+body .form-control:focus, body .form-select:focus {
+  border-color: var(--crm-accent);
+  box-shadow: 0 0 0 .2rem rgb(40 103 95 / 20%);
+}
+body :focus-visible { outline: 2px solid var(--crm-accent-deep); outline-offset: 2px; }
+::selection { background: #d3e3da; color: #252047; }
+
+
+body .card, body .modal-content, body .offcanvas {
+  background-color: var(--crm-surface);
+}
+body .table {
+  --bs-table-bg: var(--crm-surface);
+  --bs-table-striped-bg: #e9efeb;
+  --bs-table-hover-bg: #e3ece6;
+}
+body :is(.form-control,.form-select,.input-group-text) {
+  background-color: var(--crm-surface);
+}
+body :is(.form-control,.form-select):focus {
+  background-color: var(--crm-surface);
+}
+body .form-check-input:checked {
+  background-color: var(--crm-accent);
+  border-color: var(--crm-accent);
+}
+body .nav-pills .nav-link.active,
+body .list-group-item.active {
+  background-color: var(--crm-accent);
+  border-color: var(--crm-accent);
+}
+
+/* Stable action colors across legacy feature styles and Bootstrap variants. */
+body :is(.btn-primary,.app-modal-primary) {
+  background:var(--crm-accent) !important;
+  color:var(--crm-surface) !important;
+  border-color:var(--crm-accent) !important;
+}
+body :is(.btn-primary,.app-modal-primary):is(:hover,:focus-visible,:active):not(:disabled):not(.disabled) {
+  background:var(--crm-primary) !important;
+  color:var(--crm-surface) !important;
+  border-color:var(--crm-primary) !important;
+}
+body .btn-outline-primary:not(.app-modal-primary) {
+  background:transparent;color:var(--crm-primary);border-color:var(--crm-accent);
+}
+body .btn-outline-primary:not(.app-modal-primary):is(:hover,:focus-visible,:active):not(:disabled):not(.disabled) {
+  background:#dce9e1 !important;color:#19483f !important;border-color:var(--crm-accent) !important;
+}
+body :is(.btn-light,.app-modal-secondary):is(:hover,:focus-visible,:active):not(:disabled):not(.disabled) {
+  background:#dce5de !important;color:var(--crm-ink) !important;border-color:#b9cbbf !important;
+}
+body :is(.btn-primary,.btn-outline-primary,.app-modal-primary):is(:disabled,.disabled) {
+  opacity:.5;cursor:not-allowed;
+}
+
+body :is(
+.sub-button-primary,.inv-button-primary,.inventory-btn-primary,.ticket-btn-primary,
+.add-new-doc-btn-primary,.btn-save-device,.btn-submit-redesign,
+.create-plan-btn,.add-colony-btn,.btn-add,.dc-add-btn,.add-designation-btn,
+.dmaker-add-button,.isp-add-btn,.add-office-btn,.pp-add-btn,.rm-add-btn,.tc-action-btn
+):is(:hover,:focus-visible,:active):not(:disabled):not(.disabled) {
+  background:var(--crm-primary) !important;
+  color:var(--crm-surface) !important;
+  border-color:var(--crm-primary) !important;
+}

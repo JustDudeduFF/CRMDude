@@ -1,0 +1,218 @@
+/* InventorysTable Component Professional Styling */
+.inventory-table-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: rgba(243, 245, 244, 0.95);
+  border-radius: 15px;
+  padding: 0px;
+  box-shadow: 0 8px 32px rgba(30, 64, 175, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.inventory-table-wrapper {
+  overflow-x: auto;
+  background: #f3f5f4;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(30, 64, 175, 0.1);
+  border: 1px solid rgba(30, 58, 138, 0.1);
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.inventory-table thead {
+  background: linear-gradient(90deg, #1e3a8a 0%, #1e40af 100%);
+  color: #f3f5f4;
+}
+
+.inventory-table th {
+  padding: 15px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.inventory-table tbody tr {
+  border-bottom: 1px solid var(--crm-border);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.inventory-table tbody tr:hover {
+  background-color: rgba(30, 64, 175, 0.05);
+  box-shadow: inset 4px 0 0 rgba(30, 64, 175, 0.3);
+}
+
+.inventory-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.inventory-table td {
+  padding: 12px;
+  font-size: 1rem;
+  color: var(--crm-ink);
+  white-space: nowrap;
+}
+
+.inventory-mac-address {
+  color: #1e40af;
+  cursor: pointer;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.inventory-mac-address:hover {
+  color: #1e50c0;
+}
+
+.inventory-amount {
+  font-weight: 600;
+  color: #28a745;
+}
+
+.inventory-status {
+  font-weight: 600;
+}
+
+.inventory-status-active {
+  color: #28a745;
+}
+
+.inventory-status-inactive {
+  color: #dc3545;
+}
+
+.inventory-status-pending {
+  color: #ffc107;
+}
+
+/* Modal Styling */
+.inventory-modal .modal-content {
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(30, 64, 175, 0.2);
+}
+
+.inventory-modal .modal-header {
+  background: linear-gradient(90deg, #1e3a8a 0%, #1e40af 100%);
+  color: #f3f5f4;
+  border-radius: 15px 15px 0 0;
+  border-bottom: none;
+}
+
+.inventory-modal .modal-title {
+  font-weight: 600;
+}
+
+.inventory-modal .modal-body {
+  padding: 25px;
+}
+
+.inventory-modal .modal-footer {
+  border-top: 1px solid var(--crm-border);
+  padding: 20px 25px;
+}
+
+.inventory-form-label {
+  font-weight: 600;
+  color: #1e40af;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.inventory-form-control {
+  border: 2px solid var(--crm-border);
+  border-radius: 8px;
+  padding: 10px 15px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  font-size: 1rem;
+}
+
+.inventory-form-control:focus {
+  border-color: #1e40af;
+  box-shadow: 0 0 0 0.2rem rgba(30, 64, 175, 0.25);
+  outline: none;
+}
+
+.inventory-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.inventory-btn-primary {
+  background: linear-gradient(90deg, #1e3a8a 0%, #1e40af 100%);
+  color: #f3f5f4;
+}
+
+.inventory-btn-primary:hover {
+  background: linear-gradient(90deg, #1e40af 0%, #1e3a8a 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+}
+
+.inventory-btn-outline-secondary {
+  background: transparent;
+  color: var(--crm-muted);
+  border: 2px solid var(--crm-muted);
+}
+
+.inventory-btn-outline-secondary:hover {
+  background: var(--crm-muted);
+  color: #f3f5f4;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .inventory-table-container {
+    padding: 15px;
+  }
+  
+  .inventory-table th,
+  .inventory-table td {
+    padding: 8px 6px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .inventory-table-container {
+    padding: 10px;
+  }
+  
+  .inventory-table-wrapper {
+    overflow-x: auto;
+  }
+  
+  .inventory-table {
+    min-width: 800px;
+  }
+}
+
+@media (max-width: 480px) {
+  .inventory-table-container {
+    padding: 5px;
+  }
+  
+  .inventory-modal .modal-body {
+    padding: 15px;
+  }
+  
+  .inventory-modal .modal-footer {
+    padding: 15px;
+  }
+}
+
+
+

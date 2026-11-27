@@ -1,0 +1,18 @@
+body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) { padding:24px;background:var(--crm-background);min-height:calc(100dvh - 72px);font-family:Inter,system-ui,sans-serif; }
+.reports-page :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) { padding:0;min-height:0; }
+body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) :is(.dash-top-nav,.expired-top-bar,.due-dash-header,.ticket-header-card) { padding:22px;background:#f3f5f4;border:1px solid var(--crm-border);border-radius:15px;box-shadow:none !important;gap:16px;flex-wrap:wrap;margin-bottom:22px; }
+body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) :is(h4,h5) { color:var(--crm-ink);font-size:18px;font-weight:700;letter-spacing:-.3px; }
+body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) :is(.rev-stat-card,.summary-item,.stat-card) { background:#f3f5f4;border:1px solid var(--crm-border);border-radius:12px;box-shadow:none;padding:16px;color:var(--crm-ink); }
+body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) :is(.stat-icon-wrap,.icon-box,.stat-icon) { background:#e2ece8;color:var(--crm-primary); }
+body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) :is(.due-filter-card,.ticket-filter-grid,.filter-card,.filter-section,.filter-panel,.revenue-filter-panel) { padding:22px;border:1px solid var(--crm-border);border-radius:14px;background:#f3f5f4;box-shadow:none !important; }
+body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) :is(input,select) { border:1px solid var(--crm-border);border-radius:9px;min-height:40px;background:#f3f5f4;font-size:12px;color:var(--crm-ink); }
+body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) :is(input,select):focus { outline:2px solid #28675f25;border-color:var(--crm-accent); }
+body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) :is(.excel-btn,.export-excel-btn,.bulk-auth-btn,.export-btn) { background:var(--crm-action-bg);color:#f3f5f4;border:0;border-radius:9px;padding:10px 15px;font-size:12px; }
+body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) :is(.due-table-card,.table-container,.table-card,.ticket-table-container,.revenue-table-wrapper) { border-radius:14px;background:#f3f5f4;box-shadow:none;border:1px solid var(--crm-border); }
+body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) thead th { padding:15px;background:#e9eeeb;color:var(--crm-muted);font-size:10px;letter-spacing:.5px;border-bottom:1px solid var(--crm-border); }
+body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) tbody td { padding:15px;font-size:12px;color:var(--crm-ink); }
+body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) tbody tr:hover { background:#edf2ef; }
+@media(max-width:768px) {
+ body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) { padding:18px; }
+ body :is(.report-revenue-page,.report-expired-page,.report-balance-page,.report-tickets-page) :is(.due-dash-header,.expired-top-bar,.ticket-header-card) { align-items:stretch;flex-direction:column; }
+}

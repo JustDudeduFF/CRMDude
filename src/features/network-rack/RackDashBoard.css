@@ -1,0 +1,190 @@
+
+        .network-RackDashBoard {
+          height: 100vh;
+          display: flex;
+          flex-direction: column;
+          background-color: #f4f7fa;
+          overflow: hidden;
+        }
+
+        .network-RackDashBoard .rack-header {
+          background: #f3f5f4;
+          padding: 12px 24px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          border-bottom: 1px solid var(--crm-border);
+          z-index: 100;
+        }
+
+        .network-RackDashBoard .btn-add-room {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          border-radius: 8px;
+          font-weight: 600;
+          padding: 8px 16px;
+        }
+
+        .network-RackDashBoard .dashboard-content {
+          flex: 1;
+          display: flex;
+          overflow: hidden;
+          position: relative;
+        }
+
+        .network-RackDashBoard .room-sidebar {
+          width: 300px;
+          background: #f3f5f4;
+          border-right: 1px solid var(--crm-border);
+          display: flex;
+          flex-direction: column;
+          transition: all 0.3s ease;
+        }
+
+        .network-RackDashBoard .sidebar-inner {
+          padding: 20px 14px;
+          overflow-y: auto;
+        }
+
+        .network-RackDashBoard .sidebar-label {
+          font-size: 11px;
+          font-weight: 800;
+          color: #94a3b8;
+          letter-spacing: 1px;
+          margin-bottom: 15px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .network-RackDashBoard .room-nav {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+
+        .network-RackDashBoard .room-nav-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 10px 12px;
+          background: transparent;
+          border: 1px solid transparent;
+          border-radius: 10px;
+          transition: all 0.2s ease;
+          cursor: pointer;
+        }
+
+        .network-RackDashBoard .room-nav-item:hover {
+          background: var(--crm-background);
+          border-color: var(--crm-border);
+        }
+
+        .network-RackDashBoard .room-nav-item:hover .item-actions {
+          opacity: 1;
+        }
+
+        .network-RackDashBoard .item-actions {
+          opacity: 0.7;
+          transition: opacity 0.2s;
+        }
+
+        .network-RackDashBoard .btn-action {
+          background: transparent;
+          border: none;
+          padding: 4px 6px;
+          border-radius: 4px;
+          color: var(--crm-muted);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.2s;
+        }
+
+        .network-RackDashBoard .btn-action.edit:hover {
+          background: #e0f2fe;
+          color: #0284c7;
+        }
+
+        .network-RackDashBoard .btn-action.delete:hover {
+          background: #fee2e2;
+          color: #ef4444;
+        }
+
+        .network-RackDashBoard .room-name {
+          font-size: 14px;
+          font-weight: 500;
+          color: #334155;
+          max-width: 140px;
+        }
+
+        .network-RackDashBoard .status-indicator {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #cbd5e1;
+        }
+
+        .network-RackDashBoard .status-indicator.online {
+          background: #10b981;
+          box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .network-RackDashBoard .rack-viewport {
+          flex: 1;
+          padding: 20px;
+          overflow-y: auto;
+        }
+
+        .network-RackDashBoard .viewport-card {
+          background: #f3f5f4;
+          border-radius: 16px;
+          min-height: 100%;
+          padding: 20px;
+        }
+
+        .network-RackDashBoard .mobile-menu-btn {
+          background: none;
+          border: none;
+          color: var(--crm-muted);
+          padding: 8px;
+        }
+
+        @media (max-width: 991px) {
+          .network-RackDashBoard .room-sidebar {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            height: 100%;
+            z-index: 1000;
+            box-shadow: 20px 0 50px rgba(0, 0, 0, 0.1);
+          }
+
+          .network-RackDashBoard .room-sidebar.active {
+            left: 0;
+          }
+
+          .network-RackDashBoard .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #e8eeea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+
+          .network-RackDashBoard .rack-viewport {
+            padding: 10px;
+          }
+
+          .network-RackDashBoard .btn-add-room span {
+            display: none;
+          }
+        }
+
+        .network-RackDashBoard .custom-rack-modal .modal-content {
+          border-radius: 20px;
+          border: none;
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+      

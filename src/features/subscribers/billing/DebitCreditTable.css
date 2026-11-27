@@ -1,0 +1,179 @@
+.debit-credit-table-container {
+display: flex;
+flex-direction: column;
+height: 100%;
+background: rgba(243, 245, 244, 0.95);
+border-radius: 15px;
+padding: 20px;
+box-shadow: 0 8px 32px rgba(30, 64, 175, 0.15);
+backdrop-filter: blur(10px);
+}
+
+.debit-credit-table-header {
+display: flex;
+flex-direction: row;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 20px;
+padding-bottom: 15px;
+border-bottom: 2px solid rgba(30, 64, 175, 0.2);
+}
+
+.debit-credit-table-title {
+flex: 2;
+font-size: 2rem;
+font-weight: 700;
+background: linear-gradient(90deg, #1e3a8a, #1e40af);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+margin: 0;
+}
+
+.debit-credit-table-actions {
+flex: 4;
+display: flex;
+justify-content: flex-end;
+align-items: center;
+gap: 15px;
+}
+
+.debit-credit-table-btn {
+padding: 10px 20px;
+border: none;
+border-radius: 8px;
+font-weight: 500;
+cursor: pointer;
+transition: all 0.3s ease;
+font-size: 1rem;
+text-decoration: none;
+display: inline-block;
+background: linear-gradient(90deg, #1e3a8a, #1e40af);
+color: #f3f5f4;
+box-shadow: 0 4px 10px rgba(30, 64, 175, 0.3);
+}
+
+.debit-credit-table-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 16px rgba(30, 64, 175, 0.4);
+}
+
+.debit-credit-table-btn-outline-danger {
+background: transparent;
+color: #dc2626;
+border: 2px solid #dc2626;
+}
+
+.debit-credit-table-btn-outline-danger:hover {
+background: #dc2626;
+color: #f3f5f4;
+transform: translateY(-2px);
+box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+text-decoration: none;
+}
+
+.debit-credit-table-btn-outline-success {
+background: transparent;
+color: #059669;
+border: 2px solid #059669;
+}
+
+.debit-credit-table-btn-outline-success:hover {
+background: #059669;
+color: #f3f5f4;
+transform: translateY(-2px);
+box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+text-decoration: none;
+}
+
+.debit-credit-table-download-icon {
+width: 32px;
+height: 32px;
+cursor: pointer;
+transition: transform 0.3s ease, filter 0.3s ease;
+filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.debit-credit-table-download-icon:hover {
+transform: translateY(-2px);
+filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.debit-credit-table-content {
+flex: 10;
+background: #f3f5f4;
+border-radius: 10px;
+border: 1px solid var(--crm-border);
+box-shadow: 0 4px 15px rgba(30, 64, 175, 0.1);
+overflow: hidden;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+.debit-credit-table-container {
+padding: 15px;
+}
+
+.debit-credit-table-title {
+font-size: 1.6rem;
+}
+
+.debit-credit-table-btn {
+padding: 8px 16px;
+font-size: 0.9rem;
+}
+}
+
+@media (max-width: 768px) {
+.debit-credit-table-container {
+padding: 10px;
+}
+
+.debit-credit-table-header {
+flex-direction: column;
+align-items: flex-start;
+gap: 15px;
+}
+
+.debit-credit-table-title {
+flex: none;
+width: 100%;
+}
+
+.debit-credit-table-actions {
+flex: none;
+width: 100%;
+justify-content: flex-start;
+}
+
+.debit-credit-table-btn {
+padding: 8px 12px;
+font-size: 0.9rem;
+}
+
+.debit-credit-table-download-icon {
+width: 28px;
+height: 28px;
+}
+}
+
+@media (max-width: 480px) {
+.debit-credit-table-container {
+padding: 5px;
+}
+
+.debit-credit-table-title {
+font-size: 1.4rem;
+}
+
+.debit-credit-table-actions {
+gap: 10px;
+}
+
+.debit-credit-table-btn {
+padding: 6px 10px;
+font-size: 0.9rem;
+}
+}
+
+
+

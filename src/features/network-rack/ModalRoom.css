@@ -1,0 +1,131 @@
+
+                .network-ModalRoom {
+                    position: fixed;
+                    top: 0; left: 0; right: 0; bottom: 0;
+                    background: rgba(15, 23, 42, 0.6);
+                    backdrop-filter: blur(4px);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 2000;
+                    padding: 20px;
+                }
+
+                .network-ModalRoom .custom-modal-container {
+                    background: #f3f5f4;
+                    width: 100%;
+                    max-width: 450px;
+                    border-radius: 20px;
+                    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                    overflow: hidden;
+                    animation: modalPop 0.3s ease-out;
+                }
+
+                @keyframes modalPop {
+                    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+                    to { opacity: 1; transform: scale(1) translateY(0); }
+                }
+
+                .network-ModalRoom .modal-header-redesign {
+                    padding: 20px 24px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    border-bottom: 1px solid #e8eeea;
+                }
+
+                .network-ModalRoom .icon-box {
+                    background: #eff6ff;
+                    padding: 8px;
+                    border-radius: 10px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .network-ModalRoom .close-btn {
+                    background: var(--crm-background);
+                    border: none;
+                    color: var(--crm-muted);
+                    padding: 6px;
+                    border-radius: 8px;
+                    transition: 0.2s;
+                }
+
+                .network-ModalRoom .close-btn:hover {
+                    background: #fee2e2;
+                    color: #ef4444;
+                }
+
+                .network-ModalRoom .modal-body-redesign {
+                    padding: 24px;
+                }
+
+                .network-ModalRoom .custom-label {
+                    font-size: 12px;
+                    font-weight: 700;
+                    color: #475569;
+                    letter-spacing: 0.5px;
+                    text-transform: uppercase;
+                }
+
+                .network-ModalRoom .custom-select-field {
+                    padding: 12px 16px;
+                    border-radius: 12px;
+                    border: 1.5px solid var(--crm-border);
+                    font-size: 15px;
+                    transition: all 0.2s;
+                    appearance: none;
+                }
+
+                .network-ModalRoom .custom-select-field:focus {
+                    border-color: #3b82f6;
+                    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+                    outline: none;
+                }
+
+                .network-ModalRoom .btn-submit-redesign {
+                    width: 100%;
+                    padding: 14px;
+                    border-radius: 12px;
+                    background: var(--crm-primary);
+                    color: #f3f5f4;
+                    border: none;
+                    font-weight: 600;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 10px;
+                    transition: all 0.2s;
+                }
+
+                .network-ModalRoom .btn-submit-redesign:hover:not(:disabled) {
+                    background: var(--crm-primary);
+                    transform: translateY(-1px);
+                    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+                }
+
+                .network-ModalRoom .btn-submit-redesign:disabled {
+                    background: #94a3b8;
+                    cursor: not-allowed;
+                    opacity: 0.7;
+                }
+
+                @media (max-width: 576px) {
+                    .network-ModalRoom {
+                        align-items: flex-end; /* Mobile action sheet feel */
+                        padding: 0;
+                    }
+
+                    .network-ModalRoom .custom-modal-container {
+                        border-radius: 24px 24px 0 0;
+                        max-width: 100%;
+                        animation: slideUp 0.3s ease-out;
+                    }
+                }
+
+                @keyframes slideUp {
+                    from { transform: translateY(100%); }
+                    to { transform: translateY(0); }
+                }
+            

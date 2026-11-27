@@ -13,4 +13,4 @@ app.use((req, res) => {
   res.sendFile(path.join(__dirname, "build", "index.html"));
 });
 
-http.createServer(app).listen(Number(process.env.PORT || 4430), process.env.HOST || "0.0.0.0", () => { console.log("Web server listening"); });
+http.createServer(app).listen(Number(process.env.PORT || 3001), process.env.HOST || "0.0.0.0", () => { console.log("Web server listening", process.env.PORT || 3001); });

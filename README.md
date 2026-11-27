@@ -2,6 +2,24 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Source layout
+
+`src/index.js` starts React. The login and dashboard routes are in
+[`src/app/App.js`](src/app/App.js). The dashboard's lazy-loaded screens and
+route permissions are in [`src/app/DashboardRoutes.js`](src/app/DashboardRoutes.js).
+
+| Directory | Contents |
+| --- | --- |
+| `src/app/navigation/` | Navbar, sidebar menu, and profile controls |
+| `src/features/` | CRM screens grouped by feature, with their styles, tests, and local assets |
+| `src/shared/` | Reusable UI components, the permission provider, and the route guard |
+| `src/services/` | API client, socket configuration, and Firebase setup |
+| `src/styles/` and `src/assets/` | Global styles, shared images, and branding |
+
+Within `src/features/subscribers/`, billing, documents, follow-ups, assigned
+inventory, profile details, and tickets each have their own folder. Warehouse
+stock management lives in `src/features/inventory/`.
+
 ## Environment Setup
 
 Before running the application, you need to set up your environment variables:

@@ -1,0 +1,201 @@
+
+        .reports-page {
+          background-color: #e8eeea;
+          min-height: 100vh;
+          font-family: 'Inter', sans-serif;
+        }
+
+        .reports-page .reports-layout-grid {
+          display: flex;
+          height: 100vh;
+          overflow: hidden;
+        }
+
+        /* Sidebar Styling */
+        .reports-page .reports-sidebar-nav {
+          width: 320px;
+          background: #f3f5f4;
+          border-right: 1px solid #e3e6f0;
+          display: flex;
+          flex-direction: column;
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          z-index: 10;
+        }
+
+        .reports-page .reports-sidebar-nav.is-collapsed {
+          width: 0;
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        .reports-page .sidebar-header {
+          padding: 25px;
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          cursor: pointer;
+          background: var(--crm-accent);
+          border-bottom: 1px solid #f1f1f1;
+        }
+
+        .reports-page .header-icon {
+          font-size: 24px;
+          color: #4e73df;
+        }
+
+        .reports-page .header-text h4 {
+          margin: 0;
+          font-size: 18px;
+          font-weight: 800;
+          color: #2e384d;
+        }
+
+        .reports-page .header-text span {
+          font-size: 12px;
+          color: #a0aec0;
+          font-weight: 600;
+        }
+
+        .reports-page .reports-menu {
+          padding: 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          overflow-y: auto;
+        }
+
+        .reports-page .menu-item-card {
+          display: flex;
+          align-items: center;
+          padding: 16px;
+          background: var(--crm-background);
+          border-radius: 12px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          border: 1px solid transparent;
+          position: relative;
+        }
+
+        .reports-page .menu-item-card:hover {
+          background: #f3f5f4;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+          border-color: #e3e6f0;
+        }
+
+        .reports-page .menu-item-card.active {
+          background: #4e73df;
+          color: #f3f5f4;
+        }
+
+        .reports-page .menu-item-card.active .item-icon,
+        .reports-page .menu-item-card.active .item-label,
+        .reports-page .menu-item-card.active .item-stat,
+        .reports-page .menu-item-card.active .arrow-icon {
+          color: #f3f5f4 !important;
+        }
+
+        .reports-page .item-icon {
+          font-size: 20px;
+          margin-right: 15px;
+          width: 25px;
+          display: flex;
+          justify-content: center;
+        }
+
+        .reports-page .item-details {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+        }
+
+        .reports-page .item-label {
+          font-size: 14px;
+          font-weight: 700;
+          color: #4a5568;
+        }
+
+        .reports-page .item-stat {
+          font-size: 12px;
+          font-weight: 600;
+          color: #718096;
+        }
+
+        .reports-page .arrow-icon {
+          font-size: 12px;
+          color: #cbd5e0;
+        }
+
+        /* Main View Port */
+        .reports-page .reports-view-port {
+          flex: 1;
+          padding: 0px;
+          overflow-y: auto;
+          background: var(--crm-background);
+          transition: all 0.4s ease;
+        }
+
+        .reports-page .content-card {
+          background: transparent;
+          min-height: 100%;
+        }
+
+        /* Loading State */
+        .reports-page .reports-loading-overlay {
+          height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: #f3f5f4;
+        }
+
+        .reports-page .spinner-center {
+          text-align: center;
+        }
+
+        .reports-page .spinner-center p {
+          margin-top: 15px;
+          font-weight: 600;
+          color: #4e73df;
+          letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 992px) {
+          .reports-page .reports-sidebar-nav {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+          }
+          .reports-page .reports-sidebar-nav.is-collapsed {
+            transform: translateX(-100%);
+          }
+        }
+      
+
+.reports-page { padding:28px;background:var(--crm-background);min-height:calc(100dvh - 72px);font-family:Inter,system-ui,sans-serif; }
+.reports-page .reports-layout-grid { display:grid;grid-template-columns:225px minmax(0,1fr);height:auto;overflow:visible;gap:24px;align-items:start; }
+.reports-page .reports-sidebar-nav { width:auto;border:1px solid var(--crm-border);border-radius:14px;overflow:hidden;background:#f3f5f4; }
+.reports-page .sidebar-header { padding:20px;background:#f3f5f4;border-bottom:1px solid var(--crm-border); }
+.reports-page .header-text h4 { font-size:15px;color:var(--crm-ink); }
+.reports-page .header-text span { font-size:11px;color:var(--crm-muted); }
+.reports-page .reports-menu { padding:10px;gap:6px; }
+.reports-page .menu-item-card { border:0;background:#f3f5f4;text-align:left;gap:10px;padding:13px 10px; }
+.reports-page .menu-item-card:hover { background:#e5ede9;transform:none;box-shadow:none; }
+.reports-page .menu-item-card.active { background:var(--crm-action-bg); }
+.reports-page .item-icon { margin:0;font-size:17px;color:var(--crm-primary); }
+.reports-page .item-label { font-size:12px;color:var(--crm-ink); }
+.reports-page .item-stat { font-size:11px;color:var(--crm-muted);margin-top:4px; }
+.reports-page .reports-view-port { min-width:0;overflow:visible;background:transparent; }
+.reports-page .content-card { box-shadow:none !important; }
+@media(max-width:992px) {
+ .reports-page { padding:18px; }
+ .reports-page .reports-layout-grid { grid-template-columns:minmax(0,1fr); }
+ .reports-page .reports-menu { display:flex;flex-direction:row;overflow-x:auto; }
+ .reports-page .menu-item-card { min-width:180px;flex-shrink:0; }
+ .reports-page .sidebar-header { padding:14px 18px; }
+}
+.reports-page button.sidebar-header { text-align:left;width:100%;border:0;border-bottom:1px solid var(--crm-border); }
+@media(max-width:992px) {
+ .reports-page .reports-sidebar-nav { position:static;inset:auto; }
+}

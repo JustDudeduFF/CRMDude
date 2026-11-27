@@ -1,0 +1,7 @@
+.workspace-page-header { display:flex;align-items:center;justify-content:space-between;gap:20px;background:#f3f5f4;border:1px solid var(--crm-border);border-radius:16px;padding:24px;margin-bottom:24px; }
+.workspace-page-heading { display:flex;align-items:center;gap:16px;min-width:0; }
+.workspace-page-icon { display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;background:#e2ece8;color:var(--crm-primary);border-radius:13px; }
+.workspace-page-header h1 { margin:0 0 5px;font:700 23px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.5px;color:var(--crm-ink); }
+.workspace-page-header p { margin:0;color:var(--crm-muted);font-size:13px;line-height:1.6; }
+.workspace-page-actions { display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+@media(max-width:768px) { .workspace-page-header { align-items:stretch;flex-direction:column;padding:20px; } .workspace-page-header h1 { font-size:20px; } }

@@ -1,0 +1,52 @@
+body .plan-configuration-modal .modal-content {
+  background:var(--crm-surface);border:1px solid var(--crm-border);
+  border-radius:16px !important;color:var(--crm-ink);font-family:Inter,system-ui,sans-serif;
+}
+body .plan-configuration-modal .modal-custom-content { display:contents; }
+body .plan-configuration-modal .modal-header {
+  background:var(--crm-surface-muted) !important;
+  border-bottom:1px solid var(--crm-border) !important;
+}
+body .plan-configuration-modal .modal-title {
+  font-size:18px !important;font-weight:700;color:var(--crm-ink) !important;
+}
+body .plan-configuration-modal .modal-body { padding:24px;background:var(--crm-surface); }
+body .plan-configuration-modal .custom-label {
+  display:block;margin-bottom:7px;font-size:12px;font-weight:600;color:var(--crm-muted);
+}
+body .plan-configuration-modal :is(.custom-input,.custom-select) {
+  display:block;width:100%;min-height:43px;padding:10px 12px;
+  border:1px solid var(--crm-border);border-radius:9px;background:var(--crm-surface-muted);
+  color:var(--crm-ink);font:400 13px/1.5 Inter,system-ui,sans-serif;
+}
+body .plan-configuration-modal :is(.custom-input,.custom-select):focus {
+  border-color:var(--crm-accent);outline:0;box-shadow:0 0 0 3px rgb(40 103 95 / 14%);
+}
+body .plan-configuration-modal :is(.custom-input,.custom-select):disabled {
+  background:#e3e9e5 !important;color:#67766d;cursor:not-allowed;
+}
+body .plan-configuration-modal .plan-visibility-options {
+  display:flex;flex-wrap:wrap;gap:14px 24px;
+}
+body .plan-configuration-modal .custom-checkbox { display:flex;align-items:center;gap:9px; }
+body .plan-configuration-modal .custom-checkbox input {
+  width:17px;height:17px;margin:0;accent-color:var(--crm-accent);cursor:pointer;
+}
+body .plan-configuration-modal .custom-checkbox label { font-size:12px;color:var(--crm-ink);cursor:pointer; }
+body .plan-configuration-modal .modal-footer {
+  background:var(--crm-surface-muted) !important;
+  border-top:1px solid var(--crm-border) !important;
+}
+body .plan-configuration-modal .btn-save {
+  background:var(--crm-accent) !important;color:var(--crm-surface) !important;
+  border:1px solid var(--crm-accent);border-radius:9px;
+}
+body .plan-configuration-modal .btn-save:hover { background:var(--crm-primary) !important; }
+body .plan-configuration-modal .btn-cancel {
+  background:#e3ebe5 !important;color:var(--crm-ink) !important;
+  border:1px solid var(--crm-border);border-radius:9px;
+}
+@media(max-width:576px) {
+  body .plan-configuration-modal .modal-body { padding:18px 16px; }
+  body .plan-configuration-modal .plan-visibility-options { flex-direction:column; }
+}

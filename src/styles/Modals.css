@@ -1,0 +1,176 @@
+/* Shared dialog styling, scoped to explicit modal classes. */
+:root {
+  --dialog-accent: var(--crm-accent);
+  --dialog-accent-dark: var(--crm-accent-deep);
+  --dialog-ink: var(--crm-ink);
+  --dialog-muted: var(--crm-muted);
+  --dialog-line: #d2ddd6;
+  --dialog-soft: #e8eeea;
+  --dialog-radius: 18px;
+}
+body .app-themed-modal .modal-content,
+body .app-modal-surface {
+  background: #f3f5f4;
+  color: var(--dialog-ink);
+  border: 1px solid var(--dialog-line);
+  border-radius: var(--dialog-radius) !important;
+  box-shadow: 0 24px 70px -18px rgba(30, 41, 59, .32);
+  font-family: inherit;
+}
+body .app-themed-modal .modal-content { padding: 0; width: 100%; max-width: none; }
+body .app-modal-overlay {
+  background: rgba(30, 34, 61, .48) !important;
+  backdrop-filter: blur(5px);
+  padding: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 1060;
+}
+body .app-modal-overlay > .app-modal-surface { max-height: calc(100dvh - 48px); overflow-y: auto; min-width: 0; }
+/* Nested ticket previews already sit inside a Bootstrap backdrop. */
+body .app-themed-modal .tk-overlay { position: static; background: transparent; padding: 0; width: 100%; height: auto; backdrop-filter: none; }
+body .app-themed-modal .tk-container { width: 100%; max-height: none; box-shadow: none; border: 0; }
+body .app-themed-modal .modal-header,
+body .app-modal-surface .app-modal-header,
+body .app-modal-surface > .modal-header {
+  background: linear-gradient(120deg, #edf1ee, #e5ede9) !important;
+  color: var(--dialog-ink) !important;
+  padding: 22px 24px !important;
+  border-bottom: 1px solid var(--dialog-line) !important;
+  border-radius: var(--dialog-radius) var(--dialog-radius) 0 0;
+  margin: 0;
+  gap: 16px;
+  flex-shrink: 0;
+}
+body .app-themed-modal .modal-title,
+body .app-modal-header :is(h2, h3, h4, h5),
+body .app-modal-surface > .modal-header h2 {
+  font-size: 18px !important;
+  line-height: 1.4;
+  letter-spacing: -.25px;
+  font-weight: 700;
+  color: var(--dialog-ink) !important;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+body .app-modal-header p,
+body .app-themed-modal .modal-header p { color: var(--dialog-muted); font-size: 12px; line-height: 1.5; margin: 4px 0 0; }
+body .app-themed-modal .modal-body,
+body .app-modal-surface .app-modal-body { padding: 24px; min-width: 0; }
+body .app-themed-modal .modal-content { max-height: calc(100dvh - 56px); overflow-y: auto; }
+body .app-themed-modal .modal-dialog-scrollable .modal-body { overflow-y: auto; }
+body .app-themed-modal .modal-footer,
+body .app-modal-surface .app-modal-footer {
+  background: #fafbfe !important;
+  padding: 16px 24px !important;
+  border-top: 1px solid var(--dialog-line) !important;
+  border-radius: 0 0 var(--dialog-radius) var(--dialog-radius);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  flex-shrink: 0;
+}
+body .app-themed-modal :is(.form-label, .inv-field > span),
+body .app-modal-surface :is(.custom-label, .res-label, .form-label, .ep-input-group label) {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 7px;
+}
+body .app-themed-modal :is(.form-control, .form-select),
+body .app-modal-surface :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=hidden]), select, textarea) {
+  background-color: var(--crm-background);
+  color: var(--dialog-ink);
+  border: 1px solid #dfe3ef;
+  border-radius: 9px;
+  min-height: 42px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 100%;
+  transition: border-color .15s, box-shadow .15s;
+}
+body .app-themed-modal :is(.form-control, .form-select):focus,
+body .app-modal-surface :is(input, select, textarea):focus-visible {
+  background-color: #f3f5f4;
+  border-color: var(--dialog-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(40, 103, 95, .14);
+}
+body .app-themed-modal :is(input, select, textarea):disabled,
+body .app-modal-surface :is(input, select, textarea):disabled { opacity: .65; cursor: not-allowed; }
+body .app-themed-modal textarea,
+body .app-modal-surface textarea { min-height: 90px; resize: vertical; }
+body .app-themed-modal .btn,
+body .app-modal-surface :is(.btn, .btn-cancel, .btn-submit, .res-btn-primary, .res-btn-secondary, .ep-btn-primary, .ep-btn-secondary) {
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 9px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+body .app-themed-modal .btn-primary,
+body .app-modal-surface :is(.btn-primary, .res-btn-primary, .ep-btn-primary, .btn-submit-redesign, .btn-save, .btn-submit) {
+  background: var(--crm-accent) !important;
+  border-color: transparent;
+  color: #f3f5f4 !important;
+  box-shadow: 0 3px 8px rgba(40, 103, 95,.18);
+}
+body .app-themed-modal .btn-primary:hover,
+body .app-modal-surface :is(.btn-primary, .res-btn-primary, .ep-btn-primary):hover { filter: brightness(.96); }
+body .app-themed-modal :is(.btn-secondary, .btn-light),
+body .app-modal-surface :is(.btn-cancel, .res-btn-secondary, .ep-btn-secondary) {
+  background: #eef0f7;
+  color: #536078;
+  border: 1px solid #e3e6ef;
+}
+body .app-themed-modal .btn-close,
+body .app-modal-header :is(.close-btn, .close-circle-btn, .close-icon-btn, .res-close-x, .ep-close-btn, .rev-btn-close) {
+  flex-shrink: 0;
+  border-radius: 8px;
+  opacity: .7;
+}
+body .app-themed-modal button:focus-visible,
+body .app-modal-surface button:focus-visible { outline: 3px solid rgba(40, 103, 95,.5); outline-offset: 3px; }
+body .app-themed-modal button:disabled,
+body .app-modal-surface button:disabled { opacity: .55; cursor: not-allowed; filter: none; }
+body .app-themed-modal .table-responsive,
+body .app-modal-surface .table-responsive { border: 1px solid var(--dialog-line); border-radius: 10px; }
+body .app-themed-modal thead th { background: var(--dialog-soft); color: var(--crm-muted); font-size: 11px; letter-spacing: .35px; }
+@media (max-width: 575.98px) {
+  body .app-themed-modal .modal-dialog { margin: 12px; }
+  body .app-themed-modal .modal-content { max-height: calc(100dvh - 24px); }
+  body .app-modal-overlay { padding: 12px; }
+  body .app-modal-overlay > .app-modal-surface { width: 100%; max-height: calc(100dvh - 24px); }
+  body .app-themed-modal .modal-header,
+  body .app-modal-surface .app-modal-header { padding: 18px 16px !important; }
+  body .app-themed-modal .modal-body,
+  body .app-modal-surface .app-modal-body { padding: 18px 16px; }
+  body .app-themed-modal .modal-footer,
+  body .app-modal-surface .app-modal-footer { padding: 14px 16px !important; }
+  body .app-themed-modal .modal-footer > :is(button,.btn),
+  body .app-modal-surface .app-modal-footer > :is(button,.btn) { flex: 1 1 auto; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .app-modal-overlay,
+  body .app-modal-surface,
+  body .app-themed-modal .modal-dialog { animation: none !important; transition: none !important; }
+}
+body .app-themed-modal .app-modal-header { background: linear-gradient(120deg,#edf1ee,#e5ede9); padding:22px 24px; border-bottom:1px solid var(--dialog-line); color:var(--dialog-ink); }
+body .app-themed-modal .app-modal-footer { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; padding:16px 24px; background:#fafbfe; border-top:1px solid var(--dialog-line); }
+body :is(.app-themed-modal,.app-modal-surface) :is(.app-modal-primary,.app-modal-secondary) { border-radius:9px; min-height:40px; padding:9px 16px; font-size:13px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+body :is(.app-themed-modal,.app-modal-surface) .app-modal-primary { background:var(--crm-accent)!important; color:#f3f5f4!important; border:1px solid transparent; box-shadow:0 3px 8px rgba(40, 103, 95,.18); }
+body :is(.app-themed-modal,.app-modal-surface) .app-modal-secondary { background:#eef0f7!important; color:#536078!important; border:1px solid #e3e6ef; }
+body .app-themed-modal .app-modal-header :is(h2,h3,h4,h5) { font-size:18px; font-weight:700; color:var(--dialog-ink); }
+/* Custom forms inside Bootstrap dialogs use the same field treatment. */
+body .app-themed-modal :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=hidden]),select,textarea) { border-radius:9px; font-size:13px; }
+body .app-themed-modal :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=hidden]),select) { min-height:40px; }
+body .app-themed-modal .app-modal-header { gap:16px; }
+body .app-modal-surface .app-modal-header :is(.ep-icon-bg,.rev-icon-main,.tk-title-icon,.icon-box,.header-icon) { background:#eeecfc; color:var(--dialog-accent); box-shadow:none; }

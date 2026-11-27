@@ -1,0 +1,65 @@
+
+        .report-balance-page { padding: 15px; background: #e8eeea; min-height: 100vh; font-family: 'Inter', sans-serif; }
+        .report-balance-page .due-dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        
+        .report-balance-page .back-btn-ui {
+          width: 40px; height: 40px; border-radius: 10px; border: none;
+          background: #f3f5f4; color: var(--crm-primary); display: flex; align-items: center;
+          justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer; transition: 0.2s;
+        }
+        .report-balance-page .back-btn-ui:hover { background: var(--crm-primary); color: #f3f5f4; }
+
+        /* Stats Section */
+        .report-balance-page .due-dash-stats { display: flex; flex-wrap: wrap; gap: 15px; }
+        .report-balance-page .stat-card { background: #f3f5f4; padding: 8px; border-radius: 16px; display: flex; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .report-balance-page .stat-icon { width: 35px; height: 35px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; margin-right: 15px; }
+        .report-balance-page .stat-icon.due { background: #fee2e2; color: #ef4444; }
+        .report-balance-page .stat-icon.users { background: #dce8e2; color: var(--crm-primary); }
+        .report-balance-page .stat-label { font-size: 10px; color: var(--crm-muted); font-weight: 500; }
+        .report-balance-page .stat-value { font-size: 14px; font-weight: 800; color: var(--crm-ink); margin: 0; }
+
+        .report-balance-page .excel-btn { background: #f3f5f4; border: 1px solid var(--crm-border); padding: 10px 20px; border-radius: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; cursor: pointer; }
+        .report-balance-page .excel-btn img { width: 18px; }
+
+        /* Filter Section */
+        .report-balance-page .due-filter-card { background: #f3f5f4; border-radius: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); overflow: hidden; }
+        .report-balance-page .filter-header { background: #fafbff; padding: 12px 20px; border-bottom: 1px solid #e8eeea; }
+        .report-balance-page .filter-header h6 { margin: 0; font-size: 14px; font-weight: 700; color: #475569; }
+        .report-balance-page .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; padding: 15px; }
+        .report-balance-page .field label { font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 5px; display: block; }
+        .report-balance-page .field input, .report-balance-page .field select { width: 100%; padding: 8px; border: 1px solid var(--crm-border); border-radius: 8px; font-size: 12px; color: var(--crm-ink); }
+
+        /* Table Section */
+        .report-balance-page .due-table-card { background: #f3f5f4; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .report-balance-page .due-modern-table { width: 100%; border-collapse: collapse; }
+        .report-balance-page .due-modern-table thead th { background: #fafbff; padding: 12px 15px; font-size: 11px; font-weight: 700; color: var(--crm-muted); text-align: left; border-bottom: 1px solid #e8eeea; }
+        .report-balance-page .due-modern-table tbody td { padding: 12px 15px; font-size: 12px; border-bottom: 1px solid #e8eeea; vertical-align: middle; }
+        .report-balance-page .user-id-cell { font-weight: 700; color: var(--crm-primary); }
+        .report-balance-page .user-name-cell { font-size: 11px; color: var(--crm-muted); }
+        .report-balance-page .due-amount-cell { font-weight: 800; color: #ef4444; }
+        .report-balance-page .status-badge { padding: 3px 8px; border-radius: 5px; font-size: 10px; font-weight: 700; text-transform: capitalize; }
+        .report-balance-page .status-badge.active { background: #dcfce7; color: #166534; }
+        .report-balance-page .status-badge.expired { background: #fee2e2; color: #991b1b; }
+
+        .report-balance-page .due-pagination { padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+
+        /* RESPONSIVE LOGIC */
+        .report-balance-page .d-show-mobile { display: none; }
+        
+        @media (max-width: 768px) {
+            .report-balance-page .d-none-mobile { display: none !important; }
+            .report-balance-page .d-show-mobile { display: block; }
+            .report-balance-page .due-dash-stats { grid-template-columns: 1fr; }
+            .report-balance-page .filter-grid { grid-template-columns: 1fr 1fr; }
+            
+            /* Table to Card conversion */
+            .report-balance-page .due-modern-table, .report-balance-page .due-modern-table tbody, .report-balance-page .due-modern-table tr, .report-balance-page .due-modern-table td { display: block; width: 100%; }
+            .report-balance-page .due-modern-table thead { display: none; }
+            .report-balance-page .mobile-row { border-bottom: 10px solid #e8eeea; padding: 15px; }
+            .report-balance-page .due-modern-table td { border: none; position: relative; padding: 8px 0 8px 45% !important; text-align: right; border-bottom: 1px dashed #e8eeea; }
+            .report-balance-page .due-modern-table td:last-child { border-bottom: none; }
+            .report-balance-page .due-modern-table td::before { content: attr(data-label); position: absolute; left: 0; width: 40%; text-align: left; font-weight: 700; color: #94a3b8; font-size: 10px; text-transform: uppercase; }
+            
+            .report-balance-page .mgmt-stack { align-items: flex-end; }
+        }
+      

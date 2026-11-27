@@ -1,0 +1,13 @@
+body .Toastify__toast-container {
+  --toastify-color-light: var(--crm-surface);
+  --toastify-text-color-light: var(--crm-ink);
+  --toastify-color-progress-light: var(--crm-accent);
+  --toastify-font-family: Inter, system-ui, sans-serif;
+  z-index:11000;
+}
+body .Toastify__toast {
+  background:var(--crm-surface);color:var(--crm-ink);
+  border:1px solid var(--crm-border);border-radius:12px;
+  box-shadow:0 8px 30px #253b4020;font-size:13px;
+  cursor:default;
+}

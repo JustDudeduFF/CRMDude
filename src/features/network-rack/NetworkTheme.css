@@ -1,0 +1,45 @@
+body .network-RackDashBoard {
+  height:calc(100dvh - 72px);min-height:520px;background:var(--crm-background);
+  color:var(--crm-ink);font-family:Inter,system-ui,sans-serif;
+}
+body .network-theme .rack-header {
+  padding:22px 24px;background:var(--crm-surface);gap:16px;
+  border-bottom:1px solid var(--crm-border);
+}
+body .network-theme .rack-header h4 { font-size:20px;letter-spacing:-.4px; }
+body .network-theme .rack-header p { font-size:12px; }
+body .network-theme .room-sidebar { width:255px;background:var(--crm-surface); }
+body .network-theme .sidebar-label { color:var(--crm-muted);font-size:10px;letter-spacing:1px; }
+body .network-theme .room-nav-item { padding:13px 12px;border:1px solid var(--crm-border);background:var(--crm-surface-muted); }
+body .network-theme .room-nav-item:hover { background:#dfeae3;border-color:#9ab6a7; }
+body .network-theme .room-name { font-size:12px;font-weight:600;color:var(--crm-ink); }
+body .network-theme .rack-viewport { padding:24px;min-width:0; }
+body .network-theme .viewport-card { padding:24px;border:1px solid var(--crm-border);background:var(--crm-surface);border-radius:15px;min-width:0; }
+body .network-rack-view { width:100%;min-width:0; }
+body .network-rack-view h4 { font-size:17px;font-weight:700;color:var(--crm-ink); }
+body .network-theme .btn { font-size:12px;border-radius:8px; }
+body .network-theme .btn-action.edit:hover { background:#dbe8e0;color:var(--crm-primary); }
+body .network-theme .btn-action.delete:hover { background:#efdfd8;color:#923e2e; }
+body .network-device { border:1px solid #405f60; }
+body .network-theme .modal-content,
+body .network-theme .app-modal-surface { background:var(--crm-surface);color:var(--crm-ink);border:1px solid var(--crm-border); }
+body .network-theme :is(.modal-header,.app-modal-header) { background:var(--crm-surface-muted) !important;color:var(--crm-ink); }
+body .network-theme :is(.custom-label,.form-label) { color:var(--crm-muted);font-size:12px;font-weight:600; }
+body .network-theme :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  background:var(--crm-surface-muted);color:var(--crm-ink);border:1px solid var(--crm-border);border-radius:9px;
+}
+body .network-theme :is(input,select,textarea):focus { border-color:var(--crm-accent);outline:0;box-shadow:0 0 0 3px #28675f20; }
+body .network-theme :is(.btn-save-device,.btn-submit-redesign) {
+  background:var(--crm-accent);color:var(--crm-surface);border:1px solid var(--crm-accent);border-radius:9px;
+}
+body .network-theme :is(.btn-save-device,.btn-submit-redesign):hover:enabled { background:var(--crm-primary);color:var(--crm-surface);transform:none; }
+@media(max-width:991px) {
+ body .network-theme .room-sidebar { width:255px; }
+ body .network-theme .rack-viewport { padding:14px; }
+ body .network-theme .viewport-card { padding:16px; }
+ body .network-theme .rack-header { padding:18px; }
+}
+.network-rack-overview { min-height:420px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px;color:var(--crm-ink); }
+.network-rack-overview-icon { width:76px;height:76px;display:grid;place-items:center;background:#dce8e1;color:var(--crm-primary);border:1px solid var(--crm-border);border-radius:20px;margin-bottom:22px; }
+.network-rack-overview h2 { font-size:22px;font-weight:700;letter-spacing:-.4px;margin-bottom:10px; }
+.network-rack-overview p { max-width:300px;font-size:13px;line-height:1.7;color:var(--crm-muted);margin:0; }
